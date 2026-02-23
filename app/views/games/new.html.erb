@@ -1,0 +1,17 @@
+<div class="container">
+  <h1>New game</h1>
+  <div class="horizontal-range">
+    <% @letters.each do |letter| %>
+      <p class="blue-square"><%= letter %></p>
+    <% end %>
+  </div>
+  <form action="/score" method="POST" data-turbo="false">
+    <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+    <%= hidden_field_tag :letters, @letters %>
+    <label for="word">What is the longest word you can find?</label>
+    <div class="inline-input">
+      <input type="text" id="word" name="word">
+      <input type="submit" id="blue-button" value="Play">
+    </div>
+  </form>
+</div>
